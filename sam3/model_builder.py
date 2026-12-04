@@ -1111,9 +1111,12 @@ def build_sam3_multiplex_video_predictor(
     )
     from sam3.model.sam3_multiplex_video_predictor import Sam3MultiplexVideoPredictor
 
-    # Build tracker
+    # Build tracker without weights: the merged checkpoint keys are ``tracker.model.*``
+    # / ``detector.*``, so loading it here (into the bare tracker) matches nothing and
+    # only prints a wall of "missing/unexpected keys". demo_model loads the same file
+    # once below, where the naming does line up.
     tracker_model = build_sam3_multiplex_video_model(
-        checkpoint_path=checkpoint_path,
+        checkpoint_path=None,
         load_from_HF=False,
         multiplex_count=multiplex_count,
         use_fa3=use_fa3,
